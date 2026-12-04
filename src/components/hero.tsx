@@ -1,16 +1,59 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { HERO_WHATSAPP_URL } from "@/lib/clinic-data";
 
+const HERO_SCREENS = [
+  {
+    id: "transparent",
+    tag: "Written Estimate First",
+    title: "Zero Surprise Bills",
+    point: "Know the exact treatment cost before we start.",
+    image: "/images/hero-clinic.jpg",
+    badge: "🟢 Today, 4:30 PM",
+  },
+  {
+    id: "gentle",
+    tag: "Doctor-Led Care",
+    title: "Calm, Gentle Hands",
+    point: "12+ years of patient-first dental & skin care.",
+    image: "/images/dr-meera-nair.jpg",
+    badge: "🛡️ 100% Painless",
+  },
+  {
+    id: "zero-wait",
+    tag: "WhatsApp Priority",
+    title: "Walk In, Zero Wait",
+    point: "Your chair & specialist are ready at your slot time.",
+    image: "/images/hero-clinic.jpg",
+    badge: "⚡ 2-Min Confirmation",
+  },
+];
+
+const SLIDE_DURATION_MS = 4200;
+
 export function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SCREENS.length);
+    }, SLIDE_DURATION_MS);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  const current = HERO_SCREENS[activeIndex];
+
   return (
-    <section className="bg-white pt-8 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+    <section className="bg-white pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
-        {/* Left Column: Editorial Typography & Sleek Actions */}
+        {/* Left Column: Crisp Editorial Copy & Sleek CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -31,8 +74,7 @@ export function Hero() {
             US-FDA approved care on MG Road. Zero wait with WhatsApp booking.
           </p>
 
-          {/* Compact inline CTA row even on mobile — no giant stacked blocks */}
-          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
             <Button asChild variant="whatsapp" size="lg">
               <a
                 href={HERO_WHATSAPP_URL}
@@ -54,28 +96,100 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Clean, Borderless Editorial Photo + Subtle Status Pills */}
+        {/* Right Column: Swiggy-Style Animated "Inside AuraCare" Image Screen */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut", delay: 0.06 }}
           className="lg:col-span-6"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)}
+          onTouchEnd={() => setPaused(false)}
         >
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100 sm:aspect-[4/3] sm:rounded-3xl">
-            <Image
-              src="/images/hero-clinic.jpg"
-              alt="AuraCare Clinic modern dental and skin consultation room"
-              fill
-              priority
-              className="object-cover"
-            />
+          <div className="relative overflow-hidden rounded-3xl bg-slate-100 shadow-lg shadow-slate-900/5">
+            {/* Animated Image Screen */}
+            <div className="relative aspect-[16/11] w-full overflow-hidden sm:aspect-[4/3]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0, x: 28, scale: 1.03 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -24, scale: 0.98 }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={current.image}
+                    alt={current.title}
+                    fill
+                    priority
+                    className="object-cover object-top"
+                  />
+                  {/* Subtle bottom gradient for crisp text legibility */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent" />
+                </motion.div>
+              </AnimatePresence>
 
-            <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#0F172A] shadow-sm backdrop-blur-md sm:top-4 sm:left-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
-              <span>🟢 Today, 4:30 PM</span>
-            </div>
+              {/* Top-left live status pill */}
+              <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#0F172A] shadow-sm backdrop-blur-md sm:top-4 sm:left-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
+                <span>{current.badge}</span>
+              </div>
 
-            <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#0F172A] shadow-sm backdrop-blur-md sm:right-4 sm:bottom-4 sm:px-3.5 sm:py-1.5 sm:text-xs">
-              <span>🛡️ 100% Painless</span>
+              {/* Swiggy-style bottom animated caption & progress bars */}
+              <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                  >
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-teal-300 sm:text-xs">
+                      Inside AuraCare • {current.tag}
+                    </p>
+                    <h2 className="mt-0.5 text-lg font-extrabold text-white sm:text-2xl">
+                      {current.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-200 sm:text-sm">
+                      {current.point}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Story-style interactive progress pills */}
+                <div className="mt-3.5 grid grid-cols-3 gap-2">
+                  {HERO_SCREENS.map((screen, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={screen.id}
+                        type="button"
+                        aria-label={`Show ${screen.title}`}
+                        onClick={() => {
+                          setPaused(true);
+                          setActiveIndex(idx);
+                        }}
+                        className="group relative h-1.5 overflow-hidden rounded-full bg-white/30 cursor-pointer"
+                      >
+                        {isActive && (
+                          <motion.div
+                            key={`${screen.id}-${paused ? "paused" : "play"}`}
+                            initial={{ width: "0%" }}
+                            animate={{ width: paused ? "100%" : "100%" }}
+                            transition={{
+                              duration: paused ? 0.2 : SLIDE_DURATION_MS / 1000,
+                              ease: "linear",
+                            }}
+                            className="h-full rounded-full bg-white"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

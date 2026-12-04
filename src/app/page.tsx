@@ -3,7 +3,6 @@ import { Hero } from "@/components/hero";
 import { TrustMetrics } from "@/components/trust-metrics";
 import { ConcernFinder } from "@/components/concern-finder";
 import { TreatmentsGrid } from "@/components/treatments-grid";
-import { TransformationsCarousel } from "@/components/transformations-carousel";
 import { BookingCard } from "@/components/booking-card";
 import { DoctorProfile } from "@/components/doctor-profile";
 import { ReviewsSection } from "@/components/reviews-section";
@@ -22,7 +21,6 @@ export default function Home() {
         <TrustMetrics />
         <ConcernFinder />
         <TreatmentsGrid />
-        <TransformationsCarousel />
         <BookingCard />
         <DoctorProfile />
         <ReviewsSection />
