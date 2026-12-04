@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA" />
+      <stop offset="55%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="680" fill="url(#bgGrad)" />
+
+  <!-- Subtle architectural grid -->
+  <g opacity="0.35" stroke="#CBD5E1" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="680" />
+    <line x1="680" y1="0" x2="680" y2="680" />
+    <line x1="0" y1="140" x2="800" y2="140" />
+    <line x1="0" y1="540" x2="800" y2="540" />
+  </g>
+
+  <!-- Soft clinical ambient circles -->
+  <circle cx="620" cy="150" r="170" fill="#CCFBF1" opacity="0.55" />
+  <circle cx="170" cy="520" r="140" fill="#E0F2FE" opacity="0.55" />
+
+  <!-- Modern treatment suite backdrop -->
+  <rect x="130" y="95" width="540" height="450" rx="32" fill="#FFFFFF" filter="url(#softShadow)" />
+  <rect x="130" y="95" width="540" height="450" rx="32" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Clinic suite window light -->
+  <rect x="175" y="135" width="210" height="250" rx="20" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5" />
+  <line x1="280" y1="135" x2="280" y2="385" stroke="#CCFBF1" stroke-width="2" />
+  <line x1="175" y1="260" x2="385" y2="260" stroke="#CCFBF1" stroke-width="2" />
+
+  <!-- Modern medical chair / laser console silhouette -->
+  <path d="M235 420 C235 375, 315 375, 315 420 L325 485 L225 485 Z" fill="#E2E8F0" />
+  <rect x="245" y="345" width="60" height="45" rx="14" fill="#0D9488" opacity="0.18" />
+  <rect x="200" y="475" width="150" height="16" rx="8" fill="#CBD5E1" />
+
+  <!-- Digital diagnostics screen -->
+  <rect x="425" y="140" width="205" height="145" rx="18" fill="#0F172A" />
+  <rect x="437" y="152" width="181" height="121" rx="12" fill="#1E293B" />
+  <!-- Waveform & tooth/skin scan graphic -->
+  <path d="M455 215 Q480 175, 505 215 T555 215 T600 205" stroke="#2DD4BF" stroke-width="3" fill="none" stroke-linecap="round" />
+  <circle cx="475" cy="182" r="10" fill="#0D9488" opacity="0.8" />
+  <rect x="495" y="176" width="90" height="6" rx="3" fill="#475569" />
+  <rect x="495" y="188" width="58" height="5" rx="2.5" fill="#334155" />
+  <rect x="455" y="242" width="145" height="12" rx="6" fill="#0D9488" opacity="0.3" />
+  <rect x="455" y="242" width="102" height="12" rx="6" fill="#14B8A6" />
+
+  <!-- Specialist & Care Iconography Card inside suite -->
+  <rect x="425" y="310" width="205" height="190" rx="20" fill="url(#glassCard)" stroke="#E2E8F0" stroke-width="1.5" />
+  <circle cx="485" cy="365" r="28" fill="url(#tealGrad)" />
+  <!-- Medical cross + sparkle -->
+  <rect x="481" y="351" width="8" height="28" rx="4" fill="#FFFFFF" />
+  <rect x="471" y="361" width="28" height="8" rx="4" fill="#FFFFFF" />
+
+  <rect x="528" y="350" width="82" height="10" rx="5" fill="#0F172A" opacity="0.85" />
+  <rect x="528" y="368" width="60" height="8" rx="4" fill="#64748B" opacity="0.55" />
+
+  <!-- US-FDA Tech & Sterile indicators -->
+  <rect x="447" y="415" width="161" height="28" rx="10" fill="#F0FDFA" stroke="#99F6E4" />
+  <circle cx="465" cy="429" r="5" fill="#16A34A" />
+  <rect x="478" y="425" width="105" height="8" rx="4" fill="#0F172A" opacity="0.7" />
+
+  <rect x="447" y="453" width="161" height="28" rx="10" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="465" cy="467" r="5" fill="#0D9488" />
+  <rect x="478" y="463" width="88" height="8" rx="4" fill="#475569" opacity="0.7" />
+</svg>
