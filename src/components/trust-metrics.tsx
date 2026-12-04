@@ -6,9 +6,9 @@ import { MotionReveal } from "@/components/motion-reveal";
 export function TrustMetrics() {
   return (
     <section className="border-y border-slate-200/70 bg-[#F8FAFC]">
-      <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
         <MotionReveal>
-          <div className="grid grid-cols-2 gap-y-4 gap-x-6 md:grid-cols-4 md:divide-x md:divide-slate-200/80 md:gap-0">
+          <div className="grid grid-cols-2 gap-y-6 gap-x-8 md:grid-cols-4 md:divide-x md:divide-slate-200/80 md:gap-0">
             {TRUST_METRICS.map((metric) => (
               <div
                 key={metric.label}

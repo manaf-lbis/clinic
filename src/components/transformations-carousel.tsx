@@ -36,8 +36,8 @@ export function TransformationsCarousel() {
   const current = CARE_SLIDES[activeIndex];
 
   return (
-    <section className="bg-white py-10 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="border-t border-slate-200/70 bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <MotionReveal>
           <div className="flex items-end justify-between gap-4">
             <div>

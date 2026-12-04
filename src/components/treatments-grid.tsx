@@ -47,7 +47,7 @@ function TreatmentTile({
   return (
     <MotionReveal
       delay={delay}
-      className="relative flex flex-col justify-between overflow-hidden bg-white p-5 transition-colors sm:p-6"
+      className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-colors sm:p-7"
     >
       <div
         onMouseMove={handleMouseMove}
@@ -97,23 +97,26 @@ function TreatmentTile({
 
 export function TreatmentsGrid() {
   return (
-    <section id="treatments" className="scroll-mt-16 bg-[#F8FAFC] py-10 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section
+      id="treatments"
+      className="scroll-mt-16 border-t border-slate-200/70 bg-[#F8FAFC] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <MotionReveal>
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
               Dental &amp; Dermatology
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
               Specialized Treatments
             </h2>
-            <p className="mt-1 text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
               Clear procedures with upfront consultation estimates.
             </p>
           </div>
         </MotionReveal>
 
-        <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200/80 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {TREATMENTS.map((item, idx) => (
             <TreatmentTile key={item.id} item={item} delay={idx * 0.025} />
           ))}

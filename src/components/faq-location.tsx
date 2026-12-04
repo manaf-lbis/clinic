@@ -13,9 +13,12 @@ import { CLINIC_PHONE_DISPLAY, CLINIC_PHONE_TEL, FAQS } from "@/lib/clinic-data"
 
 export function FaqLocation() {
   return (
-    <section id="location" className="scroll-mt-16 bg-white py-10 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <section
+      id="location"
+      className="scroll-mt-16 border-t border-slate-200/70 bg-white py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Clean Hairline FAQ Accordion */}
           <div className="lg:col-span-6">
             <MotionReveal>

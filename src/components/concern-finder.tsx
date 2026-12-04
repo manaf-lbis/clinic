@@ -76,8 +76,8 @@ export function ConcernFinder() {
   );
 
   return (
-    <section className="bg-white py-9 sm:py-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="bg-white py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <MotionReveal>
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
@@ -94,7 +94,7 @@ export function ConcernFinder() {
           </div>
 
           {/* Sleek horizontal pill selector */}
-          <div className="mt-4 flex gap-2 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-6 flex gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CONCERNS.map((item) => {
               const isSelected = item.id === selectedId;
               return (
@@ -122,7 +122,7 @@ export function ConcernFinder() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="mt-4 flex flex-col justify-between gap-4 border-t border-b border-slate-200/80 py-4 sm:flex-row sm:items-center sm:py-5"
+              className="mt-6 flex flex-col justify-between gap-5 border-t border-b border-slate-200/80 py-6 sm:flex-row sm:items-center sm:py-7"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">

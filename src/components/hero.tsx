@@ -8,8 +8,8 @@ import { HERO_WHATSAPP_URL } from "@/lib/clinic-data";
 
 export function Hero() {
   return (
-    <section className="bg-white pt-6 pb-8 sm:pt-12 sm:pb-14 lg:pt-16 lg:pb-18">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+    <section className="bg-white pt-8 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
         {/* Left Column: Editorial Typography & Sleek Actions */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}

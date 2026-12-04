@@ -47,8 +47,11 @@ export function BookingCard() {
   }
 
   return (
-    <section id="book" className="scroll-mt-16 bg-[#F8FAFC] py-10 sm:py-16">
-      <div className="mx-auto max-w-2xl px-4 sm:px-6">
+    <section
+      id="book"
+      className="scroll-mt-16 border-t border-slate-200/70 bg-[#F8FAFC] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-2xl px-5 sm:px-8">
         <MotionReveal>
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
@@ -64,7 +67,7 @@ export function BookingCard() {
 
           <form
             onSubmit={handleSubmit}
-            className="mt-6 space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-7"
+            className="mt-8 space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>

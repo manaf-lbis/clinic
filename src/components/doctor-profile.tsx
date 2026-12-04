@@ -12,10 +12,13 @@ export function DoctorProfile() {
   );
 
   return (
-    <section id="doctors" className="scroll-mt-16 bg-white py-10 sm:py-16">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+    <section
+      id="doctors"
+      className="scroll-mt-16 border-t border-slate-200/70 bg-white py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <MotionReveal>
-          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-4">
               <div className="relative mx-auto aspect-[3/4] max-w-[220px] overflow-hidden rounded-2xl bg-slate-100 md:max-w-none">
                 <Image

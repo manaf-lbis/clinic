@@ -6,8 +6,11 @@ import { REVIEWS } from "@/lib/clinic-data";
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="scroll-mt-16 bg-[#F8FAFC] py-10 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section
+      id="reviews"
+      className="scroll-mt-16 border-t border-slate-200/70 bg-[#F8FAFC] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <MotionReveal>
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
@@ -29,12 +32,12 @@ export function ReviewsSection() {
           </div>
         </MotionReveal>
 
-        <div className="mt-6 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {REVIEWS.map((review, idx) => (
             <MotionReveal
               key={review.name}
               delay={idx * 0.04}
-              className="w-[82%] shrink-0 snap-center rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 md:w-auto md:shrink"
+              className="w-[82%] shrink-0 snap-center rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 md:w-auto md:shrink"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex text-amber-400">
