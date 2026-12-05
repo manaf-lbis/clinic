@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Award, Languages, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MotionReveal } from "@/components/motion-reveal";
+import { ScrollLinkedSection, ScrollParallax } from "@/components/motion-reveal";
 import { buildWhatsAppUrl } from "@/lib/clinic-data";
 
 export function DoctorProfile() {
@@ -14,82 +14,81 @@ export function DoctorProfile() {
   return (
     <section
       id="doctors"
-      className="scroll-mt-16 border-t border-slate-200/70 bg-white py-16 sm:py-24"
+      className="scroll-mt-16 overflow-hidden border-b border-slate-200/70 bg-[#F5F7FA] py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <MotionReveal>
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <ScrollLinkedSection>
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-14">
             {/* Portrait */}
             <div className="md:col-span-5">
-              <div className="relative mx-auto aspect-[4/5] max-w-[260px] overflow-hidden rounded-3xl bg-slate-100 shadow-md shadow-slate-900/5 md:max-w-none">
-                <Image
-                  src="/images/dr-meera-nair.jpg"
-                  alt="Dr. Meera Nair, Chief Dental & Skin Specialist at AuraCare Clinic"
-                  fill
-                  className="object-cover object-top"
-                />
+              <div className="relative mx-auto aspect-[4/5] max-w-[260px] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm md:max-w-none">
+                <ScrollParallax offsetY={20} className="h-full w-full">
+                  <Image
+                    src="/images/dr-meera-nair.jpg"
+                    alt="Dr. Meera Nair, Chief Dental & Skin Specialist at AuraCare Clinic"
+                    fill
+                    className="object-cover object-top"
+                  />
+                </ScrollParallax>
               </div>
             </div>
 
-            {/* Structured Specialist Info */}
+            {/* Info */}
             <div className="md:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
-                Chief Specialist
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-600">
+                Lead Specialist
               </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+              <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.025em] text-slate-900 sm:text-2xl lg:text-[1.75rem]">
                 Dr. Meera Nair, MDS / MD
               </h2>
-              <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
+              <p className="mt-1 text-sm font-medium text-slate-600">
                 Cosmetic Dentistry &amp; Clinical Dermatology
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
-                  <Award className="h-4 w-4 text-[#0D9488]" />
-                  <p className="mt-2 text-xs font-medium text-slate-500">
-                    Experience
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold text-[#0F172A]">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
+                &ldquo;Great care should never feel rushed or clinical. We listen
+                first, explain every option transparently, and treat with gentle
+                precision.&rdquo;
+              </p>
+
+              <div className="mt-6 grid grid-cols-3 gap-4 border-y border-slate-200/80 py-4">
+                <div>
+                  <p className="text-xs text-slate-500">Experience</p>
+                  <p className="mt-0.5 text-sm font-semibold text-slate-900">
                     12+ Years
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
-                  <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
-                  <p className="mt-2 text-xs font-medium text-slate-500">
-                    Reg. Number
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold text-[#0F172A]">
+                <div>
+                  <p className="text-xs text-slate-500">Registration</p>
+                  <p className="mt-0.5 text-sm font-semibold text-slate-900">
                     KSDC-14892
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
-                  <Languages className="h-4 w-4 text-[#0D9488]" />
-                  <p className="mt-2 text-xs font-medium text-slate-500">
-                    Languages
-                  </p>
-                  <p className="mt-0.5 text-sm font-bold text-[#0F172A]">
+                <div>
+                  <p className="text-xs text-slate-500">Languages</p>
+                  <p className="mt-0.5 text-sm font-semibold text-slate-900">
                     EN, ML, HI
                   </p>
                 </div>
               </div>
 
               <div className="mt-6">
-                <Button asChild variant="whatsapp" size="default">
+                <Button asChild size="default" variant="outline">
                   <a
                     href={doctorWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Ask Doctor on WhatsApp</span>
+                    <span>Ask Dr. Meera on WhatsApp</span>
+                    <ArrowUpRight className="h-4 w-4 text-teal-600" />
                   </a>
                 </Button>
               </div>
             </div>
           </div>
-        </MotionReveal>
+        </ScrollLinkedSection>
       </div>
     </section>
   );

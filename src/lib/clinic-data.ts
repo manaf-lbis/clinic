@@ -13,8 +13,11 @@ export const HERO_WHATSAPP_URL = buildWhatsAppUrl(
 export interface TreatmentItem {
   id: string;
   name: string;
+  category: "Dental" | "Dermatology";
   description: string;
   badge: string;
+  price: string;
+  featured?: boolean;
   iconName:
     | "Sparkles"
     | "ShieldCheck"
@@ -29,8 +32,12 @@ export const TREATMENTS: TreatmentItem[] = [
   {
     id: "whitening",
     name: "Laser Teeth Whitening & Smile Design",
-    description: "Up to 6 shades brighter in one pain-free session.",
+    category: "Dental",
+    description:
+      "Up to 6 shades brighter in one calm, zero-sensitivity session with custom digital shade mapping.",
     badge: "45 Mins • Single Visit",
+    price: "From ₹6,500",
+    featured: true,
     iconName: "Sparkles",
     whatsappMessage:
       "Hi AuraCare, I would like to book a consultation for Laser Teeth Whitening & Smile Design.",
@@ -38,8 +45,11 @@ export const TREATMENTS: TreatmentItem[] = [
   {
     id: "root-canal",
     name: "Painless Root Canal & Implants",
-    description: "Gentle single-sitting rotary care & Swiss implants.",
+    category: "Dental",
+    description:
+      "Gentle single-sitting rotary care and Swiss-grade titanium implants under micro-magnification.",
     badge: "30 Mins • Single Sitting",
+    price: "From ₹4,200",
     iconName: "ShieldCheck",
     whatsappMessage:
       "Hi AuraCare, I would like to enquire about Painless Root Canal & Implants.",
@@ -47,8 +57,11 @@ export const TREATMENTS: TreatmentItem[] = [
   {
     id: "aligners",
     name: "Clear Aligners & Braces",
-    description: "Invisible trays mapped with 3D digital scanning.",
+    category: "Dental",
+    description:
+      "Virtually invisible trays mapped with 3D intraoral scanning and flexible 0% monthly EMI.",
     badge: "3D Scan • 0% EMI",
+    price: "EMI from ₹3,900/mo",
     iconName: "Smile",
     whatsappMessage:
       "Hi AuraCare, I am interested in Clear Aligners & Braces and would like a consultation.",
@@ -56,8 +69,12 @@ export const TREATMENTS: TreatmentItem[] = [
   {
     id: "acne-laser",
     name: "Acne, Scar & Pigmentation Laser",
-    description: "US-FDA laser for stubborn marks & uneven skin tone.",
+    category: "Dermatology",
+    description:
+      "US-FDA approved fractional and Q-switched laser protocols for stubborn marks and melasma.",
     badge: "30 Mins • Zero Downtime",
+    price: "From ₹3,500",
+    featured: true,
     iconName: "Zap",
     whatsappMessage:
       "Hi AuraCare, I would like to book a skin consultation for Acne, Scar & Pigmentation Laser.",
@@ -65,8 +82,11 @@ export const TREATMENTS: TreatmentItem[] = [
   {
     id: "hydrafacial",
     name: "HydraFacial & Skin Rejuvenation",
-    description: "Deep vortex cleansing & hydration for instant glow.",
+    category: "Dermatology",
+    description:
+      "Medical-grade vortex cleansing, lymphatic drainage, and peptide infusion for instant radiance.",
     badge: "40 Mins • Instant Glow",
+    price: "From ₹3,800",
     iconName: "Droplets",
     whatsappMessage:
       "Hi AuraCare, I would like to book a HydraFacial & Skin Rejuvenation session.",
@@ -74,8 +94,11 @@ export const TREATMENTS: TreatmentItem[] = [
   {
     id: "hair-prp",
     name: "Hair Fall & PRP Therapy",
-    description: "Doctor-led growth-factor care to restore density.",
+    category: "Dermatology",
+    description:
+      "Doctor-led growth-factor restoration using double-spin US-FDA kits to revive follicle density.",
     badge: "45 Mins • US-FDA Kit",
+    price: "From ₹4,500",
     iconName: "HeartPulse",
     whatsappMessage:
       "Hi AuraCare, I would like to consult Dr. Meera Nair regarding Hair Fall & PRP Therapy.",
@@ -85,11 +108,11 @@ export const TREATMENTS: TreatmentItem[] = [
 export const TRUST_METRICS = [
   {
     value: "12+ Years",
-    label: "Clinical Experience",
+    label: "Clinical Mastery",
   },
   {
     value: "100% Painless",
-    label: "Laser & Modern Tech",
+    label: "Cold-Tip Laser Tech",
   },
   {
     value: "3,200+",
@@ -97,7 +120,7 @@ export const TRUST_METRICS = [
   },
   {
     value: "Same-Day",
-    label: "Emergency Appointments",
+    label: "Concierge Slots",
   },
 ];
 
@@ -107,21 +130,21 @@ export const REVIEWS = [
     treatment: "Laser Whitening",
     rating: 5,
     quote:
-      "Walked straight in at 4:30 PM with zero waiting. Upfront pricing and zero sensitivity.",
+      "Walked straight in at 4:30 PM with zero waiting. Upfront pricing, calm interiors, and zero sensitivity.",
   },
   {
     name: "Karthik Subramanian",
     treatment: "Painless Root Canal",
     rating: 5,
     quote:
-      "Completely painless root canal in one sitting. Spotless hygiene and very calm doctor.",
+      "Completely painless root canal in one sitting. Spotless hygiene and a remarkably calm, unhurried doctor.",
   },
   {
     name: "Riya Joseph",
     treatment: "Acne & Scar Laser",
     rating: 5,
     quote:
-      "Visible scar reduction in 3 sessions. Honest medical advice with no pushy upsells.",
+      "Visible scar reduction in 3 sessions. Honest medical advice with no pushy upsells—felt like a boutique spa.",
   },
 ];
 
@@ -129,21 +152,21 @@ export const FAQS = [
   {
     question: "Is the treatment painful?",
     answer:
-      "No. Numbing gels and cold-tip US-FDA lasers keep dental and skin procedures comfortable.",
+      "No. Topical numbing gels and cold-tip US-FDA lasers keep both dental and dermatology procedures comfortable and calm.",
   },
   {
     question: "Do I need an appointment?",
     answer:
-      "Yes, book on WhatsApp first for zero waiting time and a reserved specialist slot.",
+      "Yes, reserve your preferred slot via our concierge form or WhatsApp for zero waiting time and a dedicated specialist window.",
   },
   {
     question: "What are the consultation charges?",
     answer:
-      "₹400 for a specialist checkup plus a transparent, written treatment estimate.",
+      "₹400 for a specialist checkup, including a transparent, written treatment estimate before any procedure begins.",
   },
   {
     question: "Are EMI options available?",
     answer:
-      "Yes. 0% monthly EMI is available on Aligners, Implants, and Laser packages.",
+      "Yes. 0% monthly EMI is available on Clear Aligners, Dental Implants, and multi-session Laser packages.",
   },
 ];

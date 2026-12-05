@@ -4,15 +4,15 @@ import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "AuraCare Clinic | Painless Dental & Skin Care with Transparent Pricing",
+  title: "AuraCare Clinic — Modern Dental & Skin Care",
   description:
-    "Consult certified dental and dermatology specialists at AuraCare Clinic with US-FDA approved technology. Zero waiting time with instant WhatsApp booking.",
+    "US-FDA approved dental and dermatology care on MG Road, Kochi. Transparent pricing, painless procedures, and instant booking.",
 };
 
 export const viewport: Viewport = {
@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={plusJakarta.variable}>
-      <body className="min-h-screen bg-white text-[#0F172A] antialiased selection:bg-teal-100 selection:text-[#0F172A]">
+      <body className="min-h-screen bg-white font-sans text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-950">
         {children}
       </body>
     </html>

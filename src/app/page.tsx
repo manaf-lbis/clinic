@@ -9,27 +9,27 @@ import { ReviewsSection } from "@/components/reviews-section";
 import { FaqLocation } from "@/components/faq-location";
 import { Footer } from "@/components/footer";
 import { MobileActionBar } from "@/components/mobile-action-bar";
-import { CursorEngagement } from "@/components/cursor-engagement";
-import { ScrollProgressBar } from "@/components/motion-reveal";
+import { MotionProvider, ScrollProgressBar } from "@/components/motion-reveal";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      <ScrollProgressBar />
-      <CursorEngagement />
-      <Header />
-      <main className="flex-1">
-        <Hero />
-        <TrustMetrics />
-        <ConcernFinder />
-        <TreatmentsGrid />
-        <BookingCard />
-        <DoctorProfile />
-        <ReviewsSection />
-        <FaqLocation />
-      </main>
-      <Footer />
-      <MobileActionBar />
-    </div>
+    <MotionProvider>
+      <div className="flex min-h-screen flex-col bg-white text-neutral-950">
+        <ScrollProgressBar />
+        <Header />
+        <main className="flex-1">
+          <Hero />
+          <TrustMetrics />
+          <ConcernFinder />
+          <TreatmentsGrid />
+          <BookingCard />
+          <DoctorProfile />
+          <ReviewsSection />
+          <FaqLocation />
+        </main>
+        <Footer />
+        <MobileActionBar />
+      </div>
+    </MotionProvider>
   );
 }

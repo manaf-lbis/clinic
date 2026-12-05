@@ -83,16 +83,16 @@ export function CursorEngagement() {
         scale: pressed ? 0.85 : 1,
         borderColor:
           mode === "whatsapp"
-            ? "rgba(22, 163, 74, 0.7)"
+            ? "rgba(30, 77, 66, 0.7)"
             : mode === "pointer"
-            ? "rgba(13, 148, 136, 0.65)"
-            : "rgba(13, 148, 136, 0.35)",
+            ? "rgba(20, 36, 32, 0.55)"
+            : "rgba(20, 36, 32, 0.22)",
         backgroundColor:
           mode === "whatsapp"
-            ? "rgba(22, 163, 74, 0.08)"
+            ? "rgba(30, 77, 66, 0.08)"
             : mode === "pointer"
-            ? "rgba(13, 148, 136, 0.07)"
-            : "rgba(13, 148, 136, 0)",
+            ? "rgba(214, 199, 178, 0.18)"
+            : "rgba(20, 36, 32, 0)",
       }}
       transition={{ duration: 0.16, ease: "easeOut" }}
       className="pointer-events-none fixed top-0 left-0 z-[100] hidden rounded-full border-[1.5px] md:block"

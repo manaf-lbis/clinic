@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { HERO_WHATSAPP_URL } from "@/lib/clinic-data";
 
 const HERO_SCREENS = [
   {
@@ -20,11 +24,21 @@ const HERO_SCREENS = [
   },
 ];
 
-const SLIDE_DURATION_MS = 4000;
+const SLIDE_DURATION_MS = 4500;
 
 export function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Subtle internal image zoom/drift on scroll so outer card layout never shifts on mobile
+  const innerImageY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const innerImageScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
 
   useEffect(() => {
     if (paused) return;
@@ -37,82 +51,92 @@ export function Hero() {
   const current = HERO_SCREENS[activeIndex];
 
   return (
-    <section className="bg-white pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
-        {/* Left Column: Clean Copy & Primary CTA */}
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-gradient-to-b from-teal-50/50 via-white to-white pt-5 pb-10 sm:pt-12 sm:pb-18 lg:pt-16 lg:pb-24"
+    >
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-14">
+        {/* Copy Column */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
-          <p className="text-xs font-semibold text-[#0D9488] sm:text-sm">
-            ★ 4.9/5 Google Rating • 3,200+ Happy Patients
-          </p>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-200/80 bg-teal-50/80 px-2.5 py-1 text-[11px] font-medium text-teal-800 sm:px-3 sm:text-xs">
+            <Sparkles className="h-3 w-3 text-teal-600" />
+            <span>MG Road, Kochi · 4.9 Google Rating</span>
+          </div>
 
-          <h1 className="mt-2.5 text-[1.75rem] leading-[1.16] font-extrabold tracking-tight text-[#0F172A] sm:mt-3 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
-            Painless Dental &amp; Skin Care with Transparent Pricing.
+          <h1 className="mt-3 text-[1.625rem] leading-[1.18] font-semibold tracking-[-0.03em] text-balance text-slate-900 sm:mt-4 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            Modern Dental &amp; Skin Care with{" "}
+            <span className="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">
+              Zero Waiting.
+            </span>
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base lg:text-lg">
-            US-FDA approved care on MG Road. Zero wait with WhatsApp booking.
+          <p className="mt-2.5 max-w-md text-[13.5px] leading-relaxed text-slate-600 sm:mt-4 sm:text-[0.9375rem]">
+            US-FDA approved treatments by Dr. Meera Nair. Upfront written
+            pricing and same-day appointments.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
-            <Button asChild variant="whatsapp" size="lg">
-              <a
-                href={HERO_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Book WhatsApp Slot</span>
-              </a>
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
+            <Button asChild size="default" className="sm:h-11 sm:px-6">
+              <a href="#book">Book Appointment</a>
             </Button>
 
             <a
               href="#treatments"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:text-[#0D9488]"
+              className="group inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-slate-700 transition-colors hover:text-teal-700 sm:text-sm"
             >
-              <span>Treatments</span>
-              <ArrowRight className="h-4 w-4 text-[#0D9488]" />
+              <span>Explore Treatments</span>
+              <ArrowRight className="h-3.5 w-3.5 text-teal-600 transition-transform duration-200 group-hover:translate-x-1 sm:h-4 sm:w-4" />
             </a>
           </div>
         </motion.div>
 
-        {/* Right Column: Clean, Uncluttered Swiggy-Style Sliding Photo Screen */}
+        {/* Visual Column */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
           className="lg:col-span-6"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
         >
-          <div className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl bg-slate-100 shadow-lg shadow-slate-900/5 sm:aspect-[4/3]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, x: 32, scale: 1.03 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -24, scale: 0.98 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full w-full"
-              >
-                <Image
-                  src={current.image}
-                  alt={current.alt}
-                  fill
-                  priority
-                  className="object-cover object-top"
-                />
-              </motion.div>
-            </AnimatePresence>
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-100 shadow-md shadow-slate-900/5 sm:aspect-[4/3]">
+            <motion.div
+              style={{ y: innerImageY, scale: innerImageScale }}
+              className="h-full w-full will-change-transform"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={current.image}
+                    alt={current.alt}
+                    fill
+                    priority
+                    className="object-cover object-top"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
 
-            {/* Minimal progress bars at bottom — zero text or badges cluttering the photo */}
-            <div className="absolute inset-x-4 bottom-3.5 z-10 grid grid-cols-2 gap-2 sm:inset-x-6 sm:bottom-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-slate-950/55 to-transparent"
+            />
+
+            <div className="absolute inset-x-4 bottom-3.5 z-20 grid grid-cols-2 gap-2 sm:bottom-4">
               {HERO_SCREENS.map((screen, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -124,7 +148,7 @@ export function Hero() {
                       setPaused(true);
                       setActiveIndex(idx);
                     }}
-                    className="h-1.5 overflow-hidden rounded-full bg-white/40 backdrop-blur-xs cursor-pointer"
+                    className="h-1 overflow-hidden rounded-full bg-white/35 cursor-pointer"
                   >
                     {isActive && (
                       <motion.div
