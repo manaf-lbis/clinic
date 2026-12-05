@@ -10,10 +10,12 @@ import { FaqLocation } from "@/components/faq-location";
 import { Footer } from "@/components/footer";
 import { MobileActionBar } from "@/components/mobile-action-bar";
 import { CursorEngagement } from "@/components/cursor-engagement";
+import { ScrollProgressBar } from "@/components/motion-reveal";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <ScrollProgressBar />
       <CursorEngagement />
       <Header />
       <main className="flex-1">

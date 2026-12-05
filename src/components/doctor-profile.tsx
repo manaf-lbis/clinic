@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { MessageCircle } from "lucide-react";
+import { Award, Languages, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MotionReveal } from "@/components/motion-reveal";
 import { buildWhatsAppUrl } from "@/lib/clinic-data";
@@ -19,8 +19,9 @@ export function DoctorProfile() {
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <MotionReveal>
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
-            <div className="md:col-span-4">
-              <div className="relative mx-auto aspect-[3/4] max-w-[220px] overflow-hidden rounded-2xl bg-slate-100 md:max-w-none">
+            {/* Portrait */}
+            <div className="md:col-span-5">
+              <div className="relative mx-auto aspect-[4/5] max-w-[260px] overflow-hidden rounded-3xl bg-slate-100 shadow-md shadow-slate-900/5 md:max-w-none">
                 <Image
                   src="/images/dr-meera-nair.jpg"
                   alt="Dr. Meera Nair, Chief Dental & Skin Specialist at AuraCare Clinic"
@@ -30,26 +31,51 @@ export function DoctorProfile() {
               </div>
             </div>
 
-            <div className="text-center md:col-span-8 md:text-left">
+            {/* Structured Specialist Info */}
+            <div className="md:col-span-7">
               <p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">
                 Chief Specialist
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
                 Dr. Meera Nair, MDS / MD
               </h2>
-              <p className="mt-1 text-sm font-medium text-slate-600 sm:text-base">
-                Lead Aesthetic Dentist &amp; Clinical Cosmetologist
+              <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
+                Cosmetic Dentistry &amp; Clinical Dermatology
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-y border-slate-200/80 py-3 text-xs font-medium text-slate-700 md:justify-start sm:text-sm">
-                <span>12+ Years Experience</span>
-                <span className="text-slate-300">•</span>
-                <span>Reg. KSDC-14892 / MCI-40219</span>
-                <span className="text-slate-300">•</span>
-                <span>English, Malayalam, Hindi</span>
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
+                  <Award className="h-4 w-4 text-[#0D9488]" />
+                  <p className="mt-2 text-xs font-medium text-slate-500">
+                    Experience
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-[#0F172A]">
+                    12+ Years
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
+                  <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
+                  <p className="mt-2 text-xs font-medium text-slate-500">
+                    Reg. Number
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-[#0F172A]">
+                    KSDC-14892
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
+                  <Languages className="h-4 w-4 text-[#0D9488]" />
+                  <p className="mt-2 text-xs font-medium text-slate-500">
+                    Languages
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-[#0F172A]">
+                    EN, ML, HI
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-6">
                 <Button asChild variant="whatsapp" size="default">
                   <a
                     href={doctorWhatsAppUrl}
