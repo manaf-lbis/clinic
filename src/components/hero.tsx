@@ -77,13 +77,13 @@ export function Hero() {
 
   return (
     <section className="bg-white pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-12 md:gap-10 lg:gap-14">
         {/* Left Column: Clean Copy & Primary CTA */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+          className="md:col-span-6"
         >
           <p className="text-xs font-semibold text-[#0D9488] sm:text-sm">
             ★ 4.9/5 Google Rating • 3,200+ Happy Patients
@@ -124,7 +124,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
-          className="lg:col-span-6"
+          className="md:col-span-6"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
