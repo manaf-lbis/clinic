@@ -12,7 +12,6 @@ const STACK_CARDS = [
     description:
       "Every consultation ends with a clear, itemized cost breakdown—zero hidden lab fees or surprise add-ons.",
     bg: "bg-white",
-    accent: "text-[#0D9488]",
     badgeBg: "bg-teal-50 text-[#0D9488]",
     icon: ShieldCheck,
   },
@@ -23,7 +22,6 @@ const STACK_CARDS = [
     description:
       "Topical numbing, rotary micro-endodontics, and cold-tip lasers keep every dental & skin session calm and comfortable.",
     bg: "bg-[#F8FAFC]",
-    accent: "text-[#0D9488]",
     badgeBg: "bg-teal-50 text-[#0D9488]",
     icon: HeartHandshake,
   },
@@ -34,7 +32,6 @@ const STACK_CARDS = [
     description:
       "Confirm your slot on WhatsApp in 2 minutes. Your treatment suite and specialist are ready when you arrive.",
     bg: "bg-[#0F172A] text-white",
-    accent: "text-teal-300",
     badgeBg: "bg-white/10 text-teal-200",
     icon: Clock,
     dark: true,
@@ -53,19 +50,19 @@ function StackCardItem({
   progress: MotionValue<number>;
 }) {
   const Icon = card.icon;
-  const targetScale = 1 - (total - 1 - index) * 0.045;
+  const targetScale = 1 - (total - 1 - index) * 0.05;
   const start = index / total;
   const scale = useTransform(progress, [start, 1], [1, targetScale]);
-  const topOffset = 84 + index * 18;
+  const topOffset = 96 + index * 14;
 
   return (
     <div
-      className="sticky mb-6 last:mb-0"
+      className="sticky mb-12 last:mb-0 sm:mb-16"
       style={{ top: `${topOffset}px` }}
     >
       <motion.div
         style={{ scale }}
-        className={`origin-top rounded-3xl border p-6 shadow-lg shadow-slate-900/5 sm:p-8 ${
+        className={`origin-top rounded-3xl border p-6 shadow-lg shadow-slate-900/8 sm:p-8 ${
           card.dark
             ? "border-slate-800 bg-[#0F172A] text-white"
             : "border-slate-200/90 " + card.bg
@@ -78,11 +75,7 @@ function StackCardItem({
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{card.tag}</span>
           </span>
-          <span
-            className={`text-xs font-bold tracking-widest ${
-              card.dark ? "text-slate-400" : "text-slate-400"
-            }`}
-          >
+          <span className="text-xs font-bold tracking-widest text-slate-400">
             {card.step}
           </span>
         </div>
@@ -125,7 +118,7 @@ export function StackingCareCards() {
           </h2>
         </div>
 
-        <div ref={containerRef} className="relative pb-6">
+        <div ref={containerRef} className="relative pb-12 sm:pb-16">
           {STACK_CARDS.map((card, idx) => (
             <StackCardItem
               key={card.step}
