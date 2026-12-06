@@ -1,35 +1,21 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { CheckCircle2, Star } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { CheckCircle2, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { MotionReveal, ScrollLinkedSection } from "@/components/motion-reveal";
 import { REVIEWS } from "@/lib/clinic-data";
 
 export function ReviewsSection() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
-  const handleScroll = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const cardWidth = el.scrollWidth / REVIEWS.length;
-    const index = Math.round(el.scrollLeft / cardWidth);
-    setActiveSlide(Math.min(Math.max(index, 0), REVIEWS.length - 1));
-  };
+  const currentReview = REVIEWS[activeSlide];
 
-  const scrollToSlide = (index: number) => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const card = el.children[index] as HTMLElement | undefined;
-    if (card) {
-      card.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
-    }
-    setActiveSlide(index);
-  };
+  const handlePrev = () =>
+    setActiveSlide((prev) => (prev === 0 ? REVIEWS.length - 1 : prev - 1));
+  const handleNext = () =>
+    setActiveSlide((prev) => (prev === REVIEWS.length - 1 ? 0 : prev + 1));
 
   return (
     <section
@@ -49,7 +35,7 @@ export function ReviewsSection() {
             </div>
 
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 sm:text-sm">
-              <span className="flex text-amber-400">
+              <span className="flex text-amber-400" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-3.5 w-3.5 fill-current" />
                 ))}
@@ -59,19 +45,100 @@ export function ReviewsSection() {
           </div>
         </ScrollLinkedSection>
 
-        <div
-          ref={scrollContainerRef}
-          onScroll={handleScroll}
-          className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:items-stretch md:gap-5 md:overflow-visible md:pb-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+        {/* Mobile: Clean single-card interactive review slider with 44px controls */}
+        <div className="mt-6 md:hidden">
+          <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F5F7FA]/70 p-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentReview.name}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
+                transition={{ duration: 0.24, ease: "easeOut" }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex text-amber-400" aria-label={`${currentReview.rating} out of 5 stars`}>
+                    {Array.from({ length: currentReview.rating }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    ))}
+                  </div>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200/70">
+                    {currentReview.treatment}
+                  </span>
+                </div>
+
+                <p className="mt-4 min-h-[72px] text-sm leading-relaxed text-slate-700">
+                  &ldquo;{currentReview.quote}&rdquo;
+                </p>
+
+                <div className="mt-4 flex items-center gap-1.5 border-t border-slate-200/70 pt-3.5">
+                  <CheckCircle2 className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-slate-900">
+                    {currentReview.name}
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    • Verified Visit
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-4 flex items-center justify-between">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Review slides">
+              {REVIEWS.map((review, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={review.name}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`View review by ${review.name}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className="py-2 px-1 cursor-pointer"
+                  >
+                    <span
+                      className={`block h-1.5 rounded-full transition-all ${
+                        isActive ? "w-5 bg-teal-600" : "w-1.5 bg-slate-300"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous review"
+                onClick={handlePrev}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 active:bg-slate-50 cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next review"
+                onClick={handleNext}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 active:bg-slate-50 cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop: 3-column staggered scroll-reveal grid */}
+        <div className="mt-8 hidden md:grid md:grid-cols-3 md:items-stretch md:gap-6">
           {REVIEWS.map((review, idx) => (
             <MotionReveal
               key={review.name}
-              delay={idx * 0.06}
-              className="flex w-[86%] shrink-0 snap-center flex-col rounded-2xl border border-slate-200/80 bg-[#F5F7FA]/60 p-5 transition-colors hover:border-teal-500/30 hover:bg-white sm:p-6 md:h-full md:w-auto md:shrink"
+              delay={idx * 0.08}
+              className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-[#F5F7FA]/60 p-6 transition-colors hover:border-teal-500/30 hover:bg-white"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex text-amber-400">
+                <div className="flex text-amber-400" aria-hidden="true">
                   {Array.from({ length: review.rating }).map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}
@@ -86,39 +153,13 @@ export function ReviewsSection() {
               </p>
 
               <div className="mt-5 flex items-center gap-1.5 border-t border-slate-200/70 pt-3.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" />
-                <span className="text-xs font-semibold text-slate-900 sm:text-sm">
+                <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
+                <span className="text-sm font-semibold text-slate-900">
                   {review.name}
                 </span>
               </div>
             </MotionReveal>
           ))}
-        </div>
-
-        {/* Mobile carousel pagination indicators */}
-        <div
-          className="mt-4 flex items-center justify-center gap-2 md:hidden"
-          role="tablist"
-          aria-label="Review slides"
-        >
-          {REVIEWS.map((review, idx) => {
-            const isActive = idx === activeSlide;
-            return (
-              <button
-                key={review.name}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`View review by ${review.name}`}
-                onClick={() => scrollToSlide(idx)}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  isActive
-                    ? "w-5 bg-teal-600"
-                    : "w-1.5 bg-slate-300 hover:bg-slate-400"
-                }`}
-              />
-            );
-          })}
         </div>
       </div>
     </section>

@@ -27,7 +27,7 @@ export function MotionReveal({
   className,
   delay = 0,
   immediate = false,
-  yOffset = 20,
+  yOffset = 36,
 }: MotionRevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -37,15 +37,15 @@ export function MotionReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, scale: 0.985 }}
+      initial={{ opacity: 0, y: yOffset, scale: 0.95 }}
       {...(immediate
         ? { animate: { opacity: 1, y: 0, scale: 1 } }
         : {
             whileInView: { opacity: 1, y: 0, scale: 1 },
-            viewport: { once: true, amount: 0.12 },
+            viewport: { once: true, amount: 0.08 },
           })}
       transition={{
-        duration: 0.45,
+        duration: 0.58,
         ease: [0.22, 1, 0.36, 1],
         delay,
       }}
@@ -67,18 +67,19 @@ export function ScrollLinkedSection({
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center center"],
+    offset: ["start end", "center 70%"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [0.55, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [16, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [0.25, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [36, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
   }
 
   return (
-    <motion.div ref={ref} style={{ opacity, y }} className={className}>
+    <motion.div ref={ref} style={{ opacity, y, scale }} className={className}>
       {children}
     </motion.div>
   );
@@ -87,7 +88,7 @@ export function ScrollLinkedSection({
 export function ScrollParallax({
   children,
   className,
-  offsetY = 24,
+  offsetY = 32,
 }: {
   children: ReactNode;
   className?: string;
