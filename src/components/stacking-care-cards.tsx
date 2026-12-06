@@ -11,7 +11,7 @@ const STACK_CARDS = [
     title: "Written Estimate Before We Start",
     description:
       "Every consultation ends with a clear, itemized cost breakdown—zero hidden lab fees or surprise add-ons.",
-    bg: "bg-white",
+    bg: "bg-white border-slate-200/90",
     badgeBg: "bg-teal-50 text-[#0D9488]",
     icon: ShieldCheck,
   },
@@ -21,7 +21,7 @@ const STACK_CARDS = [
     title: "Painless US-FDA Technology",
     description:
       "Topical numbing, rotary micro-endodontics, and cold-tip lasers keep every dental & skin session calm and comfortable.",
-    bg: "bg-[#F8FAFC]",
+    bg: "bg-[#F8FAFC] border-slate-200/90",
     badgeBg: "bg-teal-50 text-[#0D9488]",
     icon: HeartHandshake,
   },
@@ -31,10 +31,9 @@ const STACK_CARDS = [
     title: "Zero Waiting Room Delays",
     description:
       "Confirm your slot on WhatsApp in 2 minutes. Your treatment suite and specialist are ready when you arrive.",
-    bg: "bg-[#0F172A] text-white",
-    badgeBg: "bg-white/10 text-teal-200",
+    bg: "bg-teal-50/75 border-teal-200/80",
+    badgeBg: "bg-white text-[#0D9488] ring-1 ring-teal-200/70",
     icon: Clock,
-    dark: true,
   },
 ];
 
@@ -62,11 +61,7 @@ function StackCardItem({
     >
       <motion.div
         style={{ scale }}
-        className={`origin-top rounded-3xl border p-6 shadow-lg shadow-slate-900/8 sm:p-8 ${
-          card.dark
-            ? "border-slate-800 bg-[#0F172A] text-white"
-            : "border-slate-200/90 " + card.bg
-        }`}
+        className={`origin-top rounded-3xl border p-6 shadow-lg shadow-slate-900/5 sm:p-8 ${card.bg}`}
       >
         <div className="flex items-center justify-between gap-3">
           <span
@@ -80,18 +75,10 @@ function StackCardItem({
           </span>
         </div>
 
-        <h3
-          className={`mt-4 text-xl font-extrabold tracking-tight sm:text-2xl ${
-            card.dark ? "text-white" : "text-[#0F172A]"
-          }`}
-        >
+        <h3 className="mt-4 text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl">
           {card.title}
         </h3>
-        <p
-          className={`mt-2 max-w-2xl text-sm leading-relaxed sm:text-base ${
-            card.dark ? "text-slate-300" : "text-slate-600"
-          }`}
-        >
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
           {card.description}
         </p>
       </motion.div>
