@@ -55,13 +55,13 @@ export function Hero() {
       ref={sectionRef}
       className="relative overflow-hidden bg-gradient-to-b from-teal-50/50 via-white to-white pt-5 pb-10 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-14">
-        {/* Copy Column */}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 sm:gap-10 sm:px-8 md:grid-cols-12 md:gap-10 lg:gap-14">
+        {/* Copy Column (Left on md/lg+) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
+          className="md:order-1 md:col-span-6"
         >
           <h1 className="text-[1.625rem] leading-[1.18] font-semibold tracking-[-0.03em] text-balance text-slate-900 sm:text-4xl lg:text-[3rem] lg:leading-[1.1]">
             Modern Dental &amp; Skin Care with{" "}
@@ -112,12 +112,12 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Visual Column */}
+        {/* Visual Column (Right on md/lg+) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
-          className="lg:col-span-6"
+          className="md:order-2 md:col-span-6"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={() => setPaused(true)}
