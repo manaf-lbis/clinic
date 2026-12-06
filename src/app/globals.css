@@ -15,6 +15,14 @@
     color: #0f172a;
     font-family: var(--font-sans);
   }
+
+  a,
+  button,
+  input,
+  select,
+  [role="button"] {
+    touch-action: manipulation;
+  }
 }
 
 @keyframes accordion-down {

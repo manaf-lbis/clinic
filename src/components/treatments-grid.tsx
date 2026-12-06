@@ -58,7 +58,7 @@ export function TreatmentsGrid() {
                     key={tab}
                     type="button"
                     onClick={() => setActiveTab(tab)}
-                    className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`relative min-h-[36px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                       isActive
                         ? "text-white"
                         : "text-slate-600 hover:text-slate-900"
@@ -104,7 +104,7 @@ export function TreatmentsGrid() {
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-600 transition-colors duration-300 group-hover:bg-teal-600 group-hover:text-white">
-                        <Icon className="h-4 w-4" />
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span className="text-[11px] font-medium text-slate-500">
                         {item.badge}
@@ -128,10 +128,10 @@ export function TreatmentsGrid() {
                       href={buildWhatsAppUrl(item.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-600 transition-colors hover:text-teal-800"
+                      className="inline-flex min-h-[36px] items-center gap-1 px-1.5 text-xs font-semibold text-teal-600 transition-colors hover:text-teal-800"
                     >
                       <span>Book</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </a>
                   </div>
                 </MotionReveal>
