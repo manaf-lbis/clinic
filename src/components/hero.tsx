@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -36,9 +36,9 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Subtle internal image zoom/drift on scroll so outer card layout never shifts on mobile
-  const innerImageY = useTransform(scrollYProgress, [0, 1], [0, 28]);
-  const innerImageScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  // Balanced parallax inside overflow-hidden frame with overscan scale so edges never expose background
+  const innerImageY = useTransform(scrollYProgress, [0, 1], [-10, 14]);
+  const innerImageScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.12]);
 
   useEffect(() => {
     if (paused) return;
@@ -53,7 +53,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-b from-teal-50/50 via-white to-white pt-5 pb-10 sm:pt-12 sm:pb-18 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden bg-gradient-to-b from-teal-50/50 via-white to-white pt-5 pb-10 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-5 sm:gap-10 sm:px-8 lg:grid-cols-12 lg:gap-14">
         {/* Copy Column */}
@@ -63,21 +63,16 @@ export function Hero() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-200/80 bg-teal-50/80 px-2.5 py-1 text-[11px] font-medium text-teal-800 sm:px-3 sm:text-xs">
-            <Sparkles className="h-3 w-3 text-teal-600" />
-            <span>MG Road, Kochi · 4.9 Google Rating</span>
-          </div>
-
-          <h1 className="mt-3 text-[1.625rem] leading-[1.18] font-semibold tracking-[-0.03em] text-balance text-slate-900 sm:mt-4 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+          <h1 className="text-[1.625rem] leading-[1.18] font-semibold tracking-[-0.03em] text-balance text-slate-900 sm:text-4xl lg:text-[3rem] lg:leading-[1.1]">
             Modern Dental &amp; Skin Care with{" "}
             <span className="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">
               Zero Waiting.
             </span>
           </h1>
 
-          <p className="mt-2.5 max-w-md text-[13.5px] leading-relaxed text-slate-600 sm:mt-4 sm:text-[0.9375rem]">
-            US-FDA approved treatments by Dr. Meera Nair. Upfront written
-            pricing and same-day appointments.
+          <p className="mt-2.5 max-w-lg text-[13.5px] leading-relaxed text-slate-600 sm:mt-4 sm:text-base">
+            US-FDA approved treatments led by Dr. Meera Nair. Upfront written
+            pricing and same-day appointments in Kochi.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
@@ -93,6 +88,28 @@ export function Hero() {
               <ArrowRight className="h-3.5 w-3.5 text-teal-600 transition-transform duration-200 group-hover:translate-x-1 sm:h-4 sm:w-4" />
             </a>
           </div>
+
+          {/* Clean desktop balance strip — hidden on mobile to keep mobile compact above the fold */}
+          <div className="mt-9 hidden grid-cols-3 gap-6 border-t border-slate-200/80 pt-6 sm:grid">
+            <div>
+              <p className="text-sm font-semibold text-slate-900">₹400</p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Specialist Checkup
+              </p>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-slate-900">US-FDA</p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Certified Lasers
+              </p>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-slate-900">0% EMI</p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Aligners &amp; Implants
+              </p>
+            </div>
+          </div>
         </motion.div>
 
         {/* Visual Column */}
@@ -106,7 +123,7 @@ export function Hero() {
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
         >
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-100 shadow-md shadow-slate-900/5 sm:aspect-[4/3]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-100 shadow-lg shadow-slate-900/5 sm:aspect-[4/3] lg:aspect-[5/4] lg:rounded-3xl">
             <motion.div
               style={{ y: innerImageY, scale: innerImageScale }}
               className="h-full w-full will-change-transform"
@@ -133,10 +150,10 @@ export function Hero() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-slate-950/55 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-18 bg-gradient-to-t from-slate-950/55 to-transparent"
             />
 
-            <div className="absolute inset-x-4 bottom-3.5 z-20 grid grid-cols-2 gap-2 sm:bottom-4">
+            <div className="absolute inset-x-4 bottom-3.5 z-20 grid grid-cols-2 gap-2 sm:inset-x-5 sm:bottom-4">
               {HERO_SCREENS.map((screen, idx) => {
                 const isActive = idx === activeIndex;
                 return (
