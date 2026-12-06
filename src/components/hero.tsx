@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { HERO_WHATSAPP_URL } from "@/lib/clinic-data";
 
@@ -22,18 +22,56 @@ const HERO_SCREENS = [
 
 const SLIDE_DURATION_MS = 4000;
 
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? "100%" : "-100%",
+    opacity: 0.4,
+    scale: 1.02,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? "-35%" : "35%",
+    opacity: 0,
+    scale: 0.97,
+  }),
+};
+
 export function Hero() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [[activeIndex, direction], setSlide] = useState<[number, number]>([
+    0, 1,
+  ]);
   const [paused, setPaused] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (paused || prefersReducedMotion) return;
+    if (paused) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_SCREENS.length);
+      setSlide(([prev]) => [(prev + 1) % HERO_SCREENS.length, 1]);
     }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
-  }, [paused, prefersReducedMotion]);
+  }, [paused]);
+
+  const paginate = (newDirection: number) => {
+    setPaused(true);
+    setSlide(([prev]) => [
+      (prev + newDirection + HERO_SCREENS.length) % HERO_SCREENS.length,
+      newDirection,
+    ]);
+  };
+
+  const handleDragEnd = (
+    _event: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) => {
+    if (info.offset.x < -45 || info.velocity.x < -300) {
+      paginate(1);
+    } else if (info.offset.x > 45 || info.velocity.x > 300) {
+      paginate(-1);
+    }
+  };
 
   const current = HERO_SCREENS[activeIndex];
 
@@ -42,9 +80,9 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14">
         {/* Left Column: Clean Copy & Primary CTA */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
           <p className="text-xs font-semibold text-[#0D9488] sm:text-sm">
@@ -81,41 +119,43 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Clean, Uncluttered Swiggy-Style Sliding Photo Screen */}
+        {/* Right Column: Gesture-Controlled Swiggy-Style Sliding Photo Screen */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
           className="lg:col-span-6"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          onTouchStart={() => setPaused(true)}
-          onTouchEnd={() => setPaused(false)}
         >
           <div className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl bg-slate-100 shadow-lg shadow-slate-900/5 sm:aspect-[4/3]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.div
                 key={current.id}
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, x: 32, scale: 1.03 }
-                }
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -24, scale: 0.98 }
-                }
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full w-full"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  x: { type: "spring", stiffness: 320, damping: 32 },
+                  opacity: { duration: 0.25 },
+                  scale: { duration: 0.32 },
+                }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.25}
+                onDragStart={() => setPaused(true)}
+                onDragEnd={handleDragEnd}
+                className="absolute inset-0 h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
               >
                 <Image
                   src={current.image}
                   alt={current.alt}
                   fill
                   priority
-                  className="object-cover object-top"
+                  draggable={false}
+                  className="pointer-events-none select-none object-cover object-top"
                 />
               </motion.div>
             </AnimatePresence>
@@ -132,21 +172,18 @@ export function Hero() {
                     aria-pressed={isActive}
                     onClick={() => {
                       setPaused(true);
-                      setActiveIndex(idx);
+                      setSlide([idx, idx > activeIndex ? 1 : -1]);
                     }}
                     className="py-3 cursor-pointer"
                   >
                     <span className="block h-1.5 overflow-hidden rounded-full bg-white/40 backdrop-blur-xs">
                       {isActive && (
                         <motion.span
-                          key={`${screen.id}-${paused || prefersReducedMotion ? "paused" : "play"}`}
-                          initial={{ width: prefersReducedMotion || paused ? "100%" : "0%" }}
+                          key={`${screen.id}-${paused ? "paused" : "play"}`}
+                          initial={{ width: paused ? "100%" : "0%" }}
                           animate={{ width: "100%" }}
                           transition={{
-                            duration:
-                              paused || prefersReducedMotion
-                                ? 0.15
-                                : SLIDE_DURATION_MS / 1000,
+                            duration: paused ? 0.15 : SLIDE_DURATION_MS / 1000,
                             ease: "linear",
                           }}
                           className="block h-full rounded-full bg-white"

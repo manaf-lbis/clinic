@@ -1,21 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { CheckCircle2, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { MotionReveal, ScrollLinkedSection } from "@/components/motion-reveal";
 import { REVIEWS } from "@/lib/clinic-data";
 
+const reviewVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 60 : -60,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? -60 : 60,
+    opacity: 0,
+  }),
+};
+
 export function ReviewsSection() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+  const [[activeSlide, direction], setSlide] = useState<[number, number]>([
+    0, 1,
+  ]);
 
   const currentReview = REVIEWS[activeSlide];
 
-  const handlePrev = () =>
-    setActiveSlide((prev) => (prev === 0 ? REVIEWS.length - 1 : prev - 1));
-  const handleNext = () =>
-    setActiveSlide((prev) => (prev === REVIEWS.length - 1 ? 0 : prev + 1));
+  const paginate = (newDirection: number) => {
+    setSlide(([prev]) => [
+      (prev + newDirection + REVIEWS.length) % REVIEWS.length,
+      newDirection,
+    ]);
+  };
+
+  const handleDragEnd = (
+    _event: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) => {
+    if (info.offset.x < -40 || info.velocity.x < -250) {
+      paginate(1);
+    } else if (info.offset.x > 40 || info.velocity.x > 250) {
+      paginate(-1);
+    }
+  };
 
   return (
     <section
@@ -45,21 +74,38 @@ export function ReviewsSection() {
           </div>
         </ScrollLinkedSection>
 
-        {/* Mobile: Clean single-card interactive review slider with 44px controls */}
+        {/* Mobile: Gesture-controlled swipeable review slider */}
         <div className="mt-6 md:hidden">
           <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F5F7FA]/70 p-5">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={currentReview.name}
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
-                transition={{ duration: 0.24, ease: "easeOut" }}
+                custom={direction}
+                variants={reviewVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  x: { type: "spring", stiffness: 340, damping: 32 },
+                  opacity: { duration: 0.2 },
+                }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.22}
+                onDragEnd={handleDragEnd}
+                className="cursor-grab touch-pan-y active:cursor-grabbing"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex text-amber-400" aria-label={`${currentReview.rating} out of 5 stars`}>
+                  <div
+                    className="flex text-amber-400"
+                    aria-label={`${currentReview.rating} out of 5 stars`}
+                  >
                     {Array.from({ length: currentReview.rating }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      <Star
+                        key={i}
+                        className="h-3.5 w-3.5 fill-current"
+                        aria-hidden="true"
+                      />
                     ))}
                   </div>
                   <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200/70">
@@ -67,12 +113,15 @@ export function ReviewsSection() {
                   </span>
                 </div>
 
-                <p className="mt-4 min-h-[72px] text-sm leading-relaxed text-slate-700">
+                <p className="mt-4 min-h-[72px] text-sm leading-relaxed text-slate-700 select-none">
                   &ldquo;{currentReview.quote}&rdquo;
                 </p>
 
                 <div className="mt-4 flex items-center gap-1.5 border-t border-slate-200/70 pt-3.5">
-                  <CheckCircle2 className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                  <CheckCircle2
+                    className="h-4 w-4 text-teal-600"
+                    aria-hidden="true"
+                  />
                   <span className="text-xs font-semibold text-slate-900">
                     {currentReview.name}
                   </span>
@@ -85,7 +134,11 @@ export function ReviewsSection() {
           </div>
 
           <div className="mt-4 flex items-center justify-between">
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Review slides">
+            <div
+              className="flex items-center gap-1.5"
+              role="tablist"
+              aria-label="Review slides"
+            >
               {REVIEWS.map((review, idx) => {
                 const isActive = idx === activeSlide;
                 return (
@@ -95,7 +148,9 @@ export function ReviewsSection() {
                     role="tab"
                     aria-selected={isActive}
                     aria-label={`View review by ${review.name}`}
-                    onClick={() => setActiveSlide(idx)}
+                    onClick={() =>
+                      setSlide([idx, idx > activeSlide ? 1 : -1])
+                    }
                     className="py-2 px-1 cursor-pointer"
                   >
                     <span
@@ -112,7 +167,7 @@ export function ReviewsSection() {
               <button
                 type="button"
                 aria-label="Previous review"
-                onClick={handlePrev}
+                onClick={() => paginate(-1)}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 active:bg-slate-50 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +175,7 @@ export function ReviewsSection() {
               <button
                 type="button"
                 aria-label="Next review"
-                onClick={handleNext}
+                onClick={() => paginate(1)}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 active:bg-slate-50 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -153,7 +208,10 @@ export function ReviewsSection() {
               </p>
 
               <div className="mt-5 flex items-center gap-1.5 border-t border-slate-200/70 pt-3.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-teal-600"
+                  aria-hidden="true"
+                />
                 <span className="text-sm font-semibold text-slate-900">
                   {review.name}
                 </span>
