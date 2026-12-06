@@ -4,7 +4,6 @@ import { useRef, type ReactNode } from "react";
 import {
   MotionConfig,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -19,7 +18,7 @@ interface MotionRevealProps {
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return <MotionConfig reducedMotion="never">{children}</MotionConfig>;
 }
 
 export function MotionReveal({
@@ -27,25 +26,19 @@ export function MotionReveal({
   className,
   delay = 0,
   immediate = false,
-  yOffset = 36,
+  yOffset = 44,
 }: MotionRevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, scale: 0.95 }}
+      initial={{ opacity: 0, y: yOffset, scale: 0.96 }}
       {...(immediate
         ? { animate: { opacity: 1, y: 0, scale: 1 } }
         : {
             whileInView: { opacity: 1, y: 0, scale: 1 },
-            viewport: { once: true, amount: 0.08 },
+            viewport: { once: true, amount: 0.12 },
           })}
       transition={{
-        duration: 0.58,
+        duration: 0.65,
         ease: [0.22, 1, 0.36, 1],
         delay,
       }}
@@ -64,19 +57,14 @@ export function ScrollLinkedSection({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "center 70%"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [0.25, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [36, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [0.2, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [42, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
 
   return (
     <motion.div ref={ref} style={{ opacity, y, scale }} className={className}>
@@ -95,17 +83,12 @@ export function ScrollParallax({
   offsetY?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [offsetY, -offsetY]);
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div ref={ref} style={{ y }} className={className}>
@@ -115,15 +98,12 @@ export function ScrollParallax({
 }
 
 export function ScrollProgressBar() {
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 260,
     damping: 30,
     restDelta: 0.001,
   });
-
-  if (prefersReducedMotion) return null;
 
   return (
     <motion.div
